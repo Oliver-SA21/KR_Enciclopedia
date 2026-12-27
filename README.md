@@ -13,7 +13,7 @@ originales y proporcionando una identidad visual inspirada en sus regiones.
 |:---:|---|:---:|:---:|
 | 01 | Kingdom Rush | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_KR.html) | Completado |
 | 02 | Kingdom Rush Frontiers | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Frontiers.html) | Completado |
-| 03 | Kingdom Rush Origins | Próximamente | Pendiente |
+| 03 | Kingdom Rush Origins | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Origins.html) | Completado |
 | 04 | Kingdom Rush Vengeance | Próximamente | Pendiente |
 | 05 | Kingdom Rush 5: Alliance | Próximamente | Pendiente |
 | 06 | Kingdom Rush Genesis | Próximamente | En desarrollo |
@@ -38,11 +38,18 @@ originales y proporcionando una identidad visual inspirada en sus regiones.
 - Estadísticas y descripciones en español.
 - Torres organizadas por niveles de mejora.
 - Numeración independiente para torres y enemigos.
+- Habilidades especiales con iconos originales y descripciones detalladas, cuando están disponibles.
+- Descripciones de habilidades visibles al seleccionar una torre.
+- Clasificación de enemigos exclusivos del modo infinito.
+- Identificación de posible contenido descartado durante el desarrollo.
 - Buscador interactivo.
 - Filtros por categoría.
 - Ventanas con información detallada.
+- Identidad visual independiente para cada videojuego.
 - Ilustraciones originales integradas mediante Base64.
+- Verificación de integridad de los recursos gráficos.
 - Funcionamiento sin conexión a internet.
+- Consulta en línea mediante GitHub Pages.
 - Opción de impresión y exportación a PDF.
 
 ## Identidad visual
@@ -54,10 +61,19 @@ en la ambientación de su respectivo videojuego.
 |---|---|---|
 | Kingdom Rush | Linirea | Verde bosque y dorado |
 | Frontiers | Hammerhold | Marrón, arena y ámbar |
-| Origins | Reino élfico | Violeta y lavanda |
+| Origins | Reino élfico | Verde esmeralda y plata |
 | Vengeance | Ejército de Vez'nan | Negro y carmesí |
 | Alliance | La alianza | Azul profundo y dorado |
 | Genesis | Por definir | Pendiente |
+
+## Contenido de la colección
+
+| Juego | Torres | Enemigos | Total de fichas |
+|---|:---:|:---:|:---:|
+| Kingdom Rush | 20 | 68 | 88 |
+| Kingdom Rush Frontiers | 20 | 60 | 80 |
+| Kingdom Rush Origins | 20 | 48 | 68 |
+| **Total** | **60** | **176** | **236** |
 
 ## Estructura del repositorio
 
@@ -65,9 +81,11 @@ en la ambientación de su respectivo videojuego.
 KR_Enciclopedia/
 ├── imagenes/
 │   ├── Frontiers/
-│   └── KR/
+│   ├── KR/
+│   └── Origins/
 ├── Enciclopedia_Frontiers.html
 ├── Enciclopedia_KR.html
+├── Enciclopedia_Origins.html
 └── README.md
 ```
 
