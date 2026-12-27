@@ -11,12 +11,13 @@ originales y proporcionando una identidad visual inspirada en sus regiones.
 
 | No. | Juego | Enciclopedia | Estatus |
 |:---:|---|:---:|:---:|
-| 01 | Kingdom Rush | [Consultar](./Enciclopedia_KR.html) | Completado |
-| 02 | Kingdom Rush Frontiers | [Consultar](./Enciclopedia_Frontiers.html) | Completado |
-| 03 | Kingdom Rush Origins | Próximamente | ⚪ Pendiente |
-| 04 | Kingdom Rush Vengeance | Próximamente | ⚪ Pendiente |
-| 05 | Kingdom Rush 5: Alliance | Próximamente | ⚪ Pendiente |
-| 06 | Kingdom Rush Genesis | Próximamente | 🟡 En desarrollo |
+| 01 | Kingdom Rush | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_KR.html) | Completado |
+| 02 | Kingdom Rush Frontiers | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Frontiers.html) | Completado |
+| 03 | Kingdom Rush Origins | Próximamente | Pendiente |
+| 04 | Kingdom Rush Vengeance | Próximamente | Pendiente |
+| 05 | Kingdom Rush 5: Alliance | Próximamente | Pendiente |
+| 06 | Kingdom Rush Genesis | Próximamente | En desarrollo |
+
 
 ## Tecnologías utilizadas
 
@@ -69,27 +70,6 @@ KR_Enciclopedia/
 ├── Enciclopedia_KR.html
 └── README.md
 ```
-
-## Progreso del proyecto
-
-![Progreso](https://img.shields.io/badge/Progreso-2%20de%206-547849?style=for-the-badge)
-
-- [x] Kingdom Rush
-- [x] Kingdom Rush Frontiers
-- [ ] Kingdom Rush Origins
-- [ ] Kingdom Rush Vengeance
-- [ ] Kingdom Rush 5: Alliance
-- [ ] Kingdom Rush Genesis
-- [ ] Colección completa en formato PDF
-
-## Modo de uso
-
-1. Descargar el archivo HTML de la enciclopedia deseada.
-2. Abrirlo en cualquier navegador web.
-3. Explorar las fichas mediante el buscador y los filtros.
-
-Cada enciclopedia es un archivo autónomo que no requiere instalaciones,
-servidores, carpetas adicionales ni conexión a internet.
 
 ## Autor
 
