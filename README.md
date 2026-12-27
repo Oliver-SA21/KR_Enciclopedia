@@ -14,7 +14,7 @@ originales y proporcionando una identidad visual inspirada en sus regiones.
 | 01 | Kingdom Rush | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_KR.html) | Completado |
 | 02 | Kingdom Rush Frontiers | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Frontiers.html) | Completado |
 | 03 | Kingdom Rush Origins | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Origins.html) | Completado |
-| 04 | Kingdom Rush Vengeance | Próximamente | Pendiente |
+| 04 | Kingdom Rush Vengeance | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Vengeance.html) | Completado |
 | 05 | Kingdom Rush 5: Alliance | Próximamente | Pendiente |
 | 06 | Kingdom Rush Genesis | Próximamente | En desarrollo |
 
@@ -73,7 +73,8 @@ en la ambientación de su respectivo videojuego.
 | Kingdom Rush | 20 | 68 | 88 |
 | Kingdom Rush Frontiers | 20 | 60 | 80 |
 | Kingdom Rush Origins | 20 | 48 | 68 |
-| **Total** | **60** | **176** | **236** |
+| Kingdom Rush Vengeance | 88 | 124 | 212 |
+
 
 ## Estructura del repositorio
 
@@ -82,10 +83,12 @@ KR_Enciclopedia/
 ├── imagenes/
 │   ├── Frontiers/
 │   ├── KR/
-│   └── Origins/
+│   ├── Origins/
+│   └── Vengeance/
 ├── Enciclopedia_Frontiers.html
 ├── Enciclopedia_KR.html
 ├── Enciclopedia_Origins.html
+├── Enciclopedia_Vengeance.html
 └── README.md
 ```
 
