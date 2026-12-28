@@ -15,7 +15,7 @@ originales y proporcionando una identidad visual inspirada en sus regiones.
 | 02 | Kingdom Rush Frontiers | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Frontiers.html) | Completado |
 | 03 | Kingdom Rush Origins | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Origins.html) | Completado |
 | 04 | Kingdom Rush Vengeance | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Vengeance.html) | Completado |
-| 05 | Kingdom Rush 5: Alliance | Próximamente | Pendiente |
+| 05 | Kingdom Rush 5: Alliance | [Consultar](https://oliver-sa21.github.io/KR_Enciclopedia/Enciclopedia_Alliance.html) | Completado |
 | 06 | Kingdom Rush Genesis | Próximamente | En desarrollo |
 
 
