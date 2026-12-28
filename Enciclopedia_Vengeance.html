@@ -233,11 +233,7 @@
         display: flex;
         flex-direction: column;
       }
-      .item:hover,
-      .item:focus-visible {
-        border-color: #f49b7f;
-        transform: translateY(-3px);
-      }
+      
       .art {
         height: 200px;
         position: relative;
@@ -798,16 +794,6 @@
         outline: none;
         scroll-margin-top: 90px;
       }
-      .panel-hit:not([data-skills]):hover .ring {
-        fill-opacity: 0.05;
-        stroke: #dba580;
-        stroke-width: 2;
-      }
-      .panel-hit:focus-visible .ring {
-        stroke: #edaa58;
-        stroke-width: 3;
-        fill-opacity: 0.06;
-      }
       @media (max-width: 860px) {
         .family,
         .panel-hit {
@@ -1139,7 +1125,52 @@
           padding-bottom: 14px;
         }
       }
-    </style>
+    
+@media screen {
+  .item,.compact-card { position:relative }
+  .item:focus,.compact-card:focus,.level:focus,.card:focus,button.power:focus,.compact-card.match {outline:none}
+  .board .level:not(:last-child) .art:after{z-index:3}
+  .board .level:not(:last-child) .art:before{z-index:4}
+  .item[data-pointed]::before,.compact-card[data-pointed]::before,
+  .level[data-pointed]::after,.card[data-pointed]::before {
+    content:"";position:absolute;top:2px;right:2px;bottom:2px;left:2px;
+    z-index:2;border:2px solid #e9b657;border-radius:5px;pointer-events:none
+  }
+  .item[data-pointed]::before,.card[data-pointed]::before{border-radius:8px}
+  .keyboard-nav .item:focus,.keyboard-nav .compact-card:focus,.keyboard-nav .level:focus,
+  .keyboard-nav .card:focus,.keyboard-nav button.power:focus{outline:3px solid #f4b54a;outline-offset:-4px}
+  .tower-hit .shine,.panel-hit .ring{pointer-events:none}
+  .kr-art{pointer-events:none}
+  .tower-hit.match .shine{stroke:none;fill-opacity:.08}
+  .tower-hit[data-pointed] .shine,.panel-hit[data-pointed] .ring,
+  .keyboard-nav .tower-hit:focus .shine,.keyboard-nav .panel-hit:focus .ring {
+    fill-opacity:0;stroke:#e9b657;stroke-width:2;vector-effect:non-scaling-stroke
+  }
+  .art > img,.art > .thumb,.art > .lookout,.kr-art {
+    transition:transform .18s ease-out; transform-box:fill-box; transform-origin:center;
+  }
+  [data-pointed] > .art > img,[data-pointed] > .art > .thumb,[data-pointed] > .art > .lookout,
+  [data-pointed] .kr-art {transform:scale(1.07)}
+  .kr-skill{pointer-events:all}
+}
+@media (prefers-reduced-motion:reduce) {
+  .art > img,.art > .thumb,.art > .lookout,.kr-art{transition:none!important}
+}
+@media screen{
+.kr-skill image{transition:transform .16s ease;transform-origin:center;transform-box:fill-box}
+.kr-skill[data-preview] image{transform:scale(1.16)}
+}
+#kr-ability-tip[hidden]{display:none!important}
+#kr-ability-tip{position:fixed;z-index:2000;width:min(342px,calc(100vw - 24px));box-sizing:border-box;border:1px solid #c99374;border-radius:10px;box-shadow:0 7px 20px #0d17284d,0 1px 3px #030d1c59;pointer-events:none;color:#32151a;background:#f8e7d6;padding:15px 17px;font:15px/1.44 'Segoe UI',Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+#kr-ability-tip::before{content:'';position:absolute;left:var(--point);bottom:-7px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg);border-right:1px solid #c99374;border-bottom:1px solid #c99374}
+#kr-ability-tip.below::before{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+#kr-ability-tip strong{display:block;font:700 19px/1.15 Georgia,serif;color:#8f2636;margin-bottom:7px}
+#kr-ability-tip small{font-weight:bold;letter-spacing:.055em;color:#86591d;text-transform:uppercase;font-size:11px;display:block;margin-bottom:5px}
+#kr-ability-tip.hero-tip{background:#fff0cf;border-color:#d39c36;box-shadow:inset 0 0 0 2px #f6d997,0 7px 20px #0d17284d}
+@media(prefers-reduced-motion:reduce){.kr-skill image{transition:none!important}}
+@media print{#kr-ability-tip{display:none!important}}
+
+</style>
   </head>
   <body>
     <header>
@@ -5844,7 +5875,7 @@
               '<div class="stat">' +
               image("i" + icons[k]) +
               "<dl><dt>" +
-              k +
+              (k === "Vel. de ataque" ? "Cadencia" : k) +
               "</dt><dd>" +
               v +
               "</dd></dl></div>",
@@ -5909,7 +5940,6 @@
       /* Paneles de evolución. Cada nivel es seleccionable y la última fila abre las habilidades. */
       const buildPanel = (() => {
         const W = 302,
-          H = 382,
           romans = ["I", "II", "III", "IV"];
         const ink = "#34171a",
           ruby = "#832c38",
@@ -5976,12 +6006,12 @@
         function towerPreview(x, p) {
           const key = p + "view-" + x.num;
           return `<defs><clipPath id="${key}"><rect x="-83" y="-83" width="166" height="166"/></clipPath></defs>
-    <g transform="translate(151,101)">
+    <g transform="translate(151,101)"><g class="kr-art">
      <rect x="-89" y="-89" width="178" height="178" fill="#fff4d3" stroke="#d5af7f" filter="url(#${p}shadow)"/>
      <g clip-path="url(#${key})"><image x="-96.45" y="-94.7345" width="192.9" height="189.469" transform="rotate(3.5)" preserveAspectRatio="xMidYMid slice" xlink:href="${art[x.pic]}"/></g>
-    </g>`;
+    </g></g>`;
         }
-        function column(i, p) {
+        function column(i, p, H) {
           const x = data[i],
             entries = Object.entries(x.stats);
           let s =
@@ -6005,23 +6035,22 @@
             line("M271 232l10-10m-9 0h9v9", ruby, 1.6) +
             line("M17 248H285");
           for (const [j, [k, v]] of entries.entries()) {
-            const wide = entries.length === 3 && j === 2;
-            let inside =
-              box(0, 0, wide ? 268 : 130, 50, 5, "#e8d0c1", "#d0aa9a") +
-              image("i" + icons[k], 8, 13, 24);
-            if (wide)
-              inside +=
-                txt(39, 30, k, 13, false, "#613337") +
-                txt(256, 30, v, 15, true, ink, false, "end");
-            else
-              inside +=
-                txt(39, 19, k, fit(k, 12, 85, false, false), false, "#613337") +
-                txt(39, 38, v, fit(v, 15, 85));
-            s += group(
-              17 + (j % 2) * 138,
-              259 + Math.floor(j / 2) * 57,
-              inside,
-            );
+            const row = entries.length === 3;
+            const label = k === "Vel. de ataque" ? "Cadencia" : k;
+            const w = row ? 88 : 134;
+            const tall = H - 273;
+            const height = row ? tall : (tall - 5) / 2;
+            let cell = box(0, 0, w, height, 5, "#e8d0c1", "#d0aa9a") +
+              image("i" + icons[k], 5, (height - 20)/2, 20);
+            if (row) {
+              cell += txt(29, height/2 - 5, label, fit(label, 11.5, 55, false, false), false, "#613337") +
+                      txt(29, height/2 + 13, v, fit(v, 14, 55));
+            } else {
+              const space = Math.min(65, width(v, 13) + 5);
+              cell += txt(29, height/2 + 4, label, fit(label, 11.5, 98-space, false, false), false, "#613337") +
+                      txt(128, height/2 + 4, v, fit(v, 13, 65), true, ink, false, "end");
+            }
+            s += group(14 + (row ? j*93 : (j%2)*140), 259 + (row ? 0 : Math.floor(j/2)*(height+5)), cell);
           }
           return target(
             i,
@@ -6064,7 +6093,7 @@
               base += group(
                 W * (j + 1),
                 0,
-                line("M0 19V67") +
+                `<g class="kr-skill" data-sk="${j}"><rect x="3" y="7" width="${W-6}" height="${h-11}" fill="transparent"/>` + line("M0 19V67") +
                   image(sk.icon, 27, 19, 49) +
                   lines
                     .map((t, k) =>
@@ -6077,7 +6106,7 @@
                         "#54212a",
                       ),
                     )
-                    .join(""),
+                    .join("") + "</g>",
               );
             } else {
               const ww = w / 3,
@@ -6086,7 +6115,7 @@
               base += group(
                 ww * j,
                 0,
-                (j ? line("M0 46V" + (h - 14)) : "") +
+                `<g class="kr-skill" data-sk="${j}"><rect x="1" y="40" width="${ww-2}" height="${h-43}" fill="transparent"/>` + (j ? line("M0 46V" + (h - 14)) : "") +
                   image(sk.icon, ww / 2 - 23, 44, 46) +
                   lines
                     .map((t, k) =>
@@ -6101,7 +6130,7 @@
                         "middle",
                       ),
                     )
-                    .join(""),
+                    .join("") + "</g>",
               );
             }
           });
@@ -6125,6 +6154,7 @@
           const name = data[start].name.replace(/ I$/, ""),
             w = W * n,
             c = w / 2;
+          const H = indices.some(i => Object.keys(data[i].stats).length === 4) ? 354 : 327;
           const rows = Math.ceil(count / n),
             bottom = 56 + H * rows;
           const band =
@@ -6164,12 +6194,12 @@
             let a = "";
             if (row) a += line("M0 0H" + w, "#b57e6d", 2);
             cells.forEach((i, j) => {
-              s += group(off + j * W, 56 + row * H, column(i, p));
+              s += group(off + j * W, 56 + row * H, column(i, p, H));
               if (!j) return;
               const x = off + j * W;
               a +=
                 line("M" + x + " 0V202", "#a46057") +
-                line("M" + x + " 202V382", "#c5a08c");
+                line("M" + x + " 202V" + H, "#c5a08c");
               if (i === cells[j - 1] + 1)
                 a +=
                   `<circle cx="${x}" cy="101" r="15" fill="#421723" stroke="#c18c6c"/>` +
@@ -6437,10 +6467,10 @@
               .join("") +
             "</div>"
           : "";
-        $("#badge").textContent = meta(x);
+        $("#badge").textContent = meta(x) + (x.level ? " · Nivel " + ["I","II","III","IV"][x.level-1] : "");
         content.innerHTML =
           '<h2 id="name">' +
-          (x.level ? x.name.replace(/ ([IV]+)$/, "&nbsp;$1") : x.name) +
+          (x.level ? x.name.replace(/ [IV]+$/, "") : x.name) +
           "</h2>" +
           levels +
           info(x);
@@ -6568,6 +6598,96 @@
         window.print();
       };
       render(false);
-    </script>
+    
+// El marco acompaña al puntero. La navegación con Tab conserva un foco independiente.
+;(() => {
+  const selector = '.tower-hit,.panel-hit:not([data-skills]),.item,.compact-card,.level,.card';
+  let active = null;
+  function mark(next) {
+    if (active === next) return;
+    if (active) active.removeAttribute('data-pointed');
+    active = next;
+    if (active) active.setAttribute('data-pointed', '');
+  }
+  function clear() { mark(null); }
+  function point(e) {
+    document.body.classList.remove('keyboard-nav');
+    mark(e.pointerType === 'touch' || document.querySelector('dialog[open]') ? null : e.target.closest(selector));
+  }
+  document.addEventListener('pointerover',point);
+  document.addEventListener('pointermove',point,{passive:true});
+  document.addEventListener('pointerout',e=>{
+    if (active && !active.contains(e.relatedTarget)) clear();
+  });
+  document.addEventListener('pointerdown',()=>{
+    document.body.classList.remove('keyboard-nav');
+    clear();
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){
+      clear();
+      document.body.classList.add('keyboard-nav');
+    }
+  },true);
+  document.addEventListener('click',clear,true);
+  document.addEventListener('pointercancel',clear);
+  document.addEventListener('input',clear);
+  window.addEventListener('blur',clear);
+  window.addEventListener('resize',clear);
+})();
+;(()=>{
+ const selector='.kr-skill',readSkill=el=>data[el.closest('[data-id]').dataset.id].skills[Number(el.dataset.sk)];
+ const tip=document.createElement('div');
+ tip.id='kr-ability-tip';tip.setAttribute('role','tooltip');tip.hidden=true;
+ document.body.appendChild(tip);
+ let timer=0,current=null;
+ function clear(){
+   clearTimeout(timer);tip.hidden=true;
+   if(current){current.removeAttribute('data-preview');current.removeAttribute('aria-describedby')}
+   current=null;
+ }
+ function preview(el,keyboard){
+   if(!el||el===current)return;
+   clear();
+   const skill=readSkill(el);
+   if(!skill||!skill.desc)return;
+   current=el;el.setAttribute('data-preview','');
+   timer=setTimeout(()=>{
+    if(current!==el||!el.isConnected||!el.getClientRects().length||document.querySelector('dialog[open]')){clear();return}
+    const rect=el.getBoundingClientRect();
+    tip.textContent='';tip.classList.toggle('hero-tip',!!skill.hero);
+    if(skill.hero){
+      const label=document.createElement('small');label.textContent='✦ Habilidad heroica';tip.appendChild(label)
+    }
+    const strong=document.createElement('strong');strong.textContent=skill.name;
+    tip.appendChild(strong);tip.appendChild(document.createTextNode(skill.desc));
+    tip.hidden=false;
+    const w=tip.offsetWidth,h=tip.offsetHeight,m=(rect.left+rect.right)/2;
+    const x=Math.max(12,Math.min(m-w/2,document.documentElement.clientWidth-w-12));
+    const below=rect.top<h+25&&innerHeight-rect.bottom>rect.top;
+    tip.classList.toggle('below',below);
+    tip.style.setProperty('--point',Math.max(18,Math.min(w-18,m-x))+'px');
+    tip.style.left=x+'px';tip.style.top=Math.max(9,Math.min(innerHeight-h-9,below?rect.bottom+15:rect.top-h-15))+'px';
+    el.setAttribute('aria-describedby',tip.id)
+   },keyboard?0:320);
+ }
+ document.addEventListener('pointerover',ev=>{
+   if(ev.pointerType==='touch')return;
+   const b=ev.target.closest(selector);if(b)preview(b,false);
+ });
+ document.addEventListener('pointerout',ev=>{
+   if(current&&current.contains(ev.target)&&!current.contains(ev.relatedTarget))clear();
+ });
+ document.addEventListener('focusin',ev=>{
+   if(document.body.classList.contains('keyboard-nav')&&ev.target.matches(selector))preview(ev.target,true)
+ });
+ document.addEventListener('focusout',ev=>{if(ev.target===current)clear()});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')clear()});
+ document.addEventListener('click',clear,true);
+ window.addEventListener('blur',clear);
+ window.addEventListener('resize',clear);
+ window.addEventListener('scroll',clear,{passive:true});
+})();
+</script>
   </body>
 </html>

@@ -211,17 +211,7 @@
       .tower-hit {
         outline: none;
       }
-      .tower-hit:hover .shine {
-        stroke: #e1b563;
-        stroke-width: 2.5;
-        fill-opacity: 0.08;
-      }
-      .tower-hit:focus-visible .shine,
-      .tower-hit.match .shine {
-        stroke: #cf9023;
-        stroke-width: 4;
-        fill-opacity: 0.1;
-      }
+      
       .compact {
         display: none;
       }
@@ -239,10 +229,7 @@
         display: flex;
         flex-direction: column;
       }
-      .item:hover,
-      .item:focus-visible {
-        border-color: #ffdb87;
-      }
+      
       .art {
         height: 201px;
         display: grid;
@@ -566,14 +553,7 @@
         .compact-card + .compact-card {
           border-left: 1px solid #ad975d;
         }
-        .compact-card:hover {
-          background: #f6e8c7;
-        }
-        .compact-card:focus-visible,
-        .compact-card.match {
-          outline: 3px solid #c98410;
-          outline-offset: -4px;
-        }
+        
         .compact-card .art {
           height: 163px;
         }
@@ -948,7 +928,111 @@
           line-height: 1.15;
         }
       }
-    </style>
+    
+@media screen {
+  .item,.compact-card { position:relative }
+  .item:focus,.compact-card:focus,.level:focus,.card:focus,button.power:focus,.compact-card.match {outline:none}
+  .board .level:not(:last-child) .art:after{z-index:3}
+  .board .level:not(:last-child) .art:before{z-index:4}
+  .item[data-pointed]::before,.compact-card[data-pointed]::before,
+  .level[data-pointed]::after,.card[data-pointed]::before {
+    content:"";position:absolute;top:2px;right:2px;bottom:2px;left:2px;
+    z-index:2;border:2px solid #e9b657;border-radius:5px;pointer-events:none
+  }
+  .item[data-pointed]::before,.card[data-pointed]::before{border-radius:8px}
+  .keyboard-nav .item:focus,.keyboard-nav .compact-card:focus,.keyboard-nav .level:focus,
+  .keyboard-nav .card:focus,.keyboard-nav button.power:focus{outline:3px solid #f4b54a;outline-offset:-4px}
+  .tower-hit .shine,.panel-hit .ring{pointer-events:none}
+  .kr-art{pointer-events:none}
+  .tower-hit.match .shine{stroke:none;fill-opacity:.08}
+  .tower-hit[data-pointed] .shine,.panel-hit[data-pointed] .ring,
+  .keyboard-nav .tower-hit:focus .shine,.keyboard-nav .panel-hit:focus .ring {
+    fill-opacity:0;stroke:#e9b657;stroke-width:2;vector-effect:non-scaling-stroke
+  }
+  .art > img,.art > .thumb,.art > .lookout,.kr-art {
+    transition:transform .18s ease-out; transform-box:fill-box; transform-origin:center;
+  }
+  [data-pointed] > .art > img,[data-pointed] > .art > .thumb,[data-pointed] > .art > .lookout,
+  [data-pointed] .kr-art {transform:scale(1.07)}
+  .kr-skill{pointer-events:all}
+}
+@media (prefers-reduced-motion:reduce) {
+  .art > img,.art > .thumb,.art > .lookout,.kr-art{transition:none!important}
+}
+/* Tres niveles y las dos especializaciones con sus nombres completos. */
+#detail .moves{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;align-items:stretch}
+#detail .moves button{grid-column:span 2;white-space:normal;min-width:0;line-height:1.2;min-height:35px;font-size:16px;padding:6px}
+#detail .moves button.special{grid-column:span 3}
+#detail .tower-heading{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:14px}
+#detail .tower-heading h2{margin:0;min-width:0;overflow-wrap:anywhere}
+#detail .tower-heading span{font:bold 14px/1.25 system-ui,sans-serif}
+@media (max-width:540px){
+ #detail .moves{gap:5px}
+ #detail .moves button{font-size:13px;overflow-wrap:anywhere;padding:5px 3px}
+ #detail .tower-heading span{font-size:12px}
+}
+/* Fichas con tres estadísticas en línea. Las de cuatro conservan dos columnas. */
+@media screen {
+  .level .stats.n3,.compact-card .stats.n3 {grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .board .level .stats.n3 .stat,.compact-card .stats.n3 .stat {
+    display:flex;grid-column:auto;flex-direction:row;gap:4px;align-items:center;
+    min-width:0;justify-content:center;text-align:left;min-height:53px;padding:5px 2px
+  }
+  .board .level .stats.n3 .stat dl,.compact-card .stats.n3 .stat dl{display:block;flex:0 1 auto;min-width:0}
+  .board .level .stats.n3 .stat dt,.compact-card .stats.n3 .stat dt{font-size:11.5px;line-height:1.15}
+  .board .level .stats.n3 .stat dd,.compact-card .stats.n3 .stat dd{
+    font-size:13px;margin:3px 0 0;padding:0;line-height:1.15;overflow-wrap:normal
+  }
+  .level .stats.n3 .stat img,.compact-card .stats.n3 .stat img{width:18px;height:18px}
+  .level .stats.n3 .stat .sprite{margin:0;zoom:.82}
+  .level .stats.n3 .stat .sprite,.level .stats.n3 .stat img{flex-shrink:0}
+  .level .stats.n3{margin-top:auto}
+  .board .level .stats.n4 {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board .level .stats.n4 .stat {min-height:38px;padding:4px;gap:4px}
+  .board .level .stats.n4 dl{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px}
+  .board .level .stats.n4 dt{font-size:11px}
+  .board .level .stats.n4 dd{font-size:13px;margin:0}
+}
+@media screen and (max-width:1240px){
+  .board .level .stats.n3 .stat,.compact-card .stats.n3 .stat{flex-direction:column;text-align:center;gap:3px}
+  .board .level .stats.n3 .stat dd,.compact-card .stats.n3 .stat dd{font-size:13px}
+  .board .level .stats.n3 .stat dt,.compact-card .stats.n3 .stat dt{font-size:11px}
+}
+@media screen and (max-width:700px){
+  .board .four .level .stats.n3,.board .four .level .stats.n4,.board .classic .level .stats.n3 {grid-template-columns:1fr}
+  .board .four .level .stats.n3 .stat{flex-direction:row;text-align:left;min-height:38px;padding:4px;gap:5px}
+  .board .four .level .stats.n3 .stat dl{display:flex;flex:1;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px}
+  .board .four .level .stats.n3 .stat dd{margin:0}
+  .board .classic .level .stats.n3 .stat dl{display:block}
+  .board .four .level .stats.n4 .stat{min-height:36px}
+  .board .branches .level .stats.n3 .stat dt,.compact-card .stats.n3 .stat dt{font-size:10px}
+  .board .branches .level .stats.n3 .stat dd,.compact-card .stats.n3 .stat dd{font-size:12px}
+}
+@media screen and (max-width:365px){
+  .board .branches .level .stats.n3,.compact-card .stats.n3{grid-template-columns:1fr}
+  .board .branches .level .stats.n3 .stat,.compact-card .stats.n3 .stat{flex-direction:row;min-height:38px}
+}
+
+@supports not (aspect-ratio:1) {
+  @media screen and (min-width:1241px) {
+    .board .level .stats.n3 .stat dl{padding-left:3px}
+  }
+}
+@media screen{
+.kr-skill image,.kr-skill img{transition:transform .16s ease;transform-origin:center;transform-box:fill-box}
+.kr-skill[data-preview] image,.kr-skill[data-preview] img{transform:scale(1.16)}
+}
+#kr-ability-tip[hidden]{display:none!important}
+#kr-ability-tip{position:fixed;z-index:2000;width:min(342px,calc(100vw - 24px));box-sizing:border-box;border:1px solid #c1a160;border-radius:10px;box-shadow:0 7px 20px #0d17284d,0 1px 3px #030d1c59;pointer-events:none;color:#1e3827;background:#fff2d4;padding:15px 17px;font:15px/1.44 'Segoe UI',Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+#kr-ability-tip::before{content:'';position:absolute;left:var(--point);bottom:-7px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg);border-right:1px solid #c1a160;border-bottom:1px solid #c1a160}
+#kr-ability-tip.below::before{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
+#kr-ability-tip strong{display:block;font:700 19px/1.15 Georgia,serif;color:#24432e;margin-bottom:7px}
+#kr-ability-tip small{font-weight:bold;letter-spacing:.055em;color:#86591d;text-transform:uppercase;font-size:11px;display:block;margin-bottom:5px}
+#kr-ability-tip.hero-tip{background:#fff0cf;border-color:#d39c36;box-shadow:inset 0 0 0 2px #f6d997,0 7px 20px #0d17284d}
+@media(prefers-reduced-motion:reduce){.kr-skill image,.kr-skill img{transition:none!important}}
+@media print{#kr-ability-tip{display:none!important}}
+
+</style>
   </head>
   <body>
     <header>
@@ -2713,7 +2797,7 @@
           const width = w + 10,
             height = (width * 79) / 84;
           return (
-            `<g filter="${bg("sh")}">` +
+            `<g class="kr-art" filter="${bg("sh")}">` +
             img(cx - width / 2, cy - height / 2, width, height, x.thumb) +
             "</g>"
           );
@@ -2923,7 +3007,8 @@
                   ink,
                 )),
             );
-            part += G(228 + sw * m, 167 + offset, b);
+            part += G(228 + sw * m, 167 + offset,
+              `<g class="kr-skill" data-sk="${m}"><rect x="-3" y="-3" width="${sw-1}" height="48" fill="transparent"/>${b}</g>`);
           });
           a += G(j * 600, bottom, hit(x, 600, lowH, part));
         });
@@ -2985,7 +3070,7 @@
       const values = (x, heading = true) =>
         '<section class="combat">' +
         (heading ? '<h3 class="sub">Estadísticas de combate</h3>' : "") +
-        '<div class="stats">' +
+        '<div class="stats n' + statsOf(x).length + '">' +
         statsOf(x)
           .map(
             ([label, v, icon]) =>
@@ -3041,8 +3126,7 @@
           ? '<div class="mini">' +
             skills[x.id]
               .map(
-                (s) =>
-                  '<span><img alt="" src="' +
+                (s, i) => '<span class="kr-skill" data-sk="' + i + '"><img alt="" src="' +
                   s.icon +
                   '">' +
                   escapeHtml(s.name) +
@@ -3157,16 +3241,6 @@
         if (reset && $("header").getBoundingClientRect().bottom < 0)
           window.scrollTo(0, $("main").offsetTop);
       }
-      const short = [
-        "Guardabosques",
-        "Mosqueteros",
-        "Orden Sagrada",
-        "Bárbaros",
-        "Arcano",
-        "Hechicero",
-        "Gorda Berta",
-        "Tesla x104",
-      ];
       function moves(x) {
         if (!tower(x)) return "";
         const k = familyOf(x);
@@ -3186,7 +3260,7 @@
                 '" class="' +
                 (j > 2 ? "special" : "") +
                 '">' +
-                (j < 3 ? "Nivel " + level(a) : "IV · " + short[k * 2 + j - 3]) +
+                (j < 3 ? "Nivel " + level(a) : "IV · " + escapeHtml(a.name)) +
                 "</button>",
             )
             .join("") +
@@ -3199,9 +3273,10 @@
         current = x;
         $("#badge").textContent = meta(x);
         content.innerHTML =
-          '<h2 id="name">' +
-          escapeHtml(x.name) +
-          "</h2>" +
+          (tower(x)
+            ? '<div class="tower-heading"><h2 id="name">' + escapeHtml(x.name) +
+              '</h2><span>' + escapeHtml(["Arquería","Cuartel","Magia",groups[3]][familyOf(x)]) + '</span></div>'
+            : '<h2 id="name">' + escapeHtml(x.name) + '</h2>') +
           moves(x) +
           description(x);
         $(".nav").style.display = visible.length > 1 ? "flex" : "none";
@@ -3306,6 +3381,96 @@
         window.print();
       };
       render(false);
-    </script>
+    
+// El marco acompaña al puntero. La navegación con Tab conserva un foco independiente.
+;(() => {
+  const selector = '.tower-hit,.panel-hit:not([data-skills]),.item,.compact-card,.level,.card';
+  let active = null;
+  function mark(next) {
+    if (active === next) return;
+    if (active) active.removeAttribute('data-pointed');
+    active = next;
+    if (active) active.setAttribute('data-pointed', '');
+  }
+  function clear() { mark(null); }
+  function point(e) {
+    document.body.classList.remove('keyboard-nav');
+    mark(e.pointerType === 'touch' || document.querySelector('dialog[open]') ? null : e.target.closest(selector));
+  }
+  document.addEventListener('pointerover',point);
+  document.addEventListener('pointermove',point,{passive:true});
+  document.addEventListener('pointerout',e=>{
+    if (active && !active.contains(e.relatedTarget)) clear();
+  });
+  document.addEventListener('pointerdown',()=>{
+    document.body.classList.remove('keyboard-nav');
+    clear();
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Tab'){
+      clear();
+      document.body.classList.add('keyboard-nav');
+    }
+  },true);
+  document.addEventListener('click',clear,true);
+  document.addEventListener('pointercancel',clear);
+  document.addEventListener('input',clear);
+  window.addEventListener('blur',clear);
+  window.addEventListener('resize',clear);
+})();
+;(()=>{
+ const selector='.kr-skill',readSkill=el=>skills[el.closest('[data-id]').dataset.id][Number(el.dataset.sk)];
+ const tip=document.createElement('div');
+ tip.id='kr-ability-tip';tip.setAttribute('role','tooltip');tip.hidden=true;
+ document.body.appendChild(tip);
+ let timer=0,current=null;
+ function clear(){
+   clearTimeout(timer);tip.hidden=true;
+   if(current){current.removeAttribute('data-preview');current.removeAttribute('aria-describedby')}
+   current=null;
+ }
+ function preview(el,keyboard){
+   if(!el||el===current)return;
+   clear();
+   const skill=readSkill(el);
+   if(!skill||!skill.desc)return;
+   current=el;el.setAttribute('data-preview','');
+   timer=setTimeout(()=>{
+    if(current!==el||!el.isConnected||!el.getClientRects().length||document.querySelector('dialog[open]')){clear();return}
+    const rect=el.getBoundingClientRect();
+    tip.textContent='';tip.classList.toggle('hero-tip',!!skill.hero);
+    if(skill.hero){
+      const label=document.createElement('small');label.textContent='✦ Habilidad heroica';tip.appendChild(label)
+    }
+    const strong=document.createElement('strong');strong.textContent=skill.name;
+    tip.appendChild(strong);tip.appendChild(document.createTextNode(skill.desc));
+    tip.hidden=false;
+    const w=tip.offsetWidth,h=tip.offsetHeight,m=(rect.left+rect.right)/2;
+    const x=Math.max(12,Math.min(m-w/2,document.documentElement.clientWidth-w-12));
+    const below=rect.top<h+25&&innerHeight-rect.bottom>rect.top;
+    tip.classList.toggle('below',below);
+    tip.style.setProperty('--point',Math.max(18,Math.min(w-18,m-x))+'px');
+    tip.style.left=x+'px';tip.style.top=Math.max(9,Math.min(innerHeight-h-9,below?rect.bottom+15:rect.top-h-15))+'px';
+    el.setAttribute('aria-describedby',tip.id)
+   },keyboard?0:320);
+ }
+ document.addEventListener('pointerover',ev=>{
+   if(ev.pointerType==='touch')return;
+   const b=ev.target.closest(selector);if(b)preview(b,false);
+ });
+ document.addEventListener('pointerout',ev=>{
+   if(current&&current.contains(ev.target)&&!current.contains(ev.relatedTarget))clear();
+ });
+ document.addEventListener('focusin',ev=>{
+   if(document.body.classList.contains('keyboard-nav')&&ev.target.matches(selector))preview(ev.target,true)
+ });
+ document.addEventListener('focusout',ev=>{if(ev.target===current)clear()});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape')clear()});
+ document.addEventListener('click',clear,true);
+ window.addEventListener('blur',clear);
+ window.addEventListener('resize',clear);
+ window.addEventListener('scroll',clear,{passive:true});
+})();
+</script>
   </body>
 </html>
