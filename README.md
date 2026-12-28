@@ -74,6 +74,7 @@ en la ambientación de su respectivo videojuego.
 | Kingdom Rush Frontiers | 20 | 60 | 80 |
 | Kingdom Rush Origins | 20 | 48 | 68 |
 | Kingdom Rush Vengeance | 88 | 124 | 212 |
+| Kingdom Rush 5: Alliance | 84 | 130 | 214 |
 
 
 ## Estructura del repositorio
@@ -81,10 +82,12 @@ en la ambientación de su respectivo videojuego.
 ```text
 KR_Enciclopedia/
 ├── imagenes/
+│   ├── Alliance/
 │   ├── Frontiers/
 │   ├── KR/
 │   ├── Origins/
 │   └── Vengeance/
+├── Enciclopedia_Alliance.html
 ├── Enciclopedia_Frontiers.html
 ├── Enciclopedia_KR.html
 ├── Enciclopedia_Origins.html
